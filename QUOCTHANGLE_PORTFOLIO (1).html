@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUOC THANG LE — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+:root{
+  --black:#141414;
+  --card:#181818;
+  --card2:#1f1f1f;
+  --white:#E5E5E5;
+  --white2:#fff;
+  --muted:#a3a3a3;
+  --red:#E50914;
+}
+body{
+  font-family:'Montserrat',sans-serif;
+  background:var(--black);
+  color:var(--white);
+  overflow-x:hidden;
+}
+.font-heading{font-family:'Archivo Black',sans-serif;}
+.cormorant{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;}
+.no-scroll::-webkit-scrollbar{display:none;}
+.no-scroll{-ms-overflow-style:none;scrollbar-width:none;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 64px;
+  background:linear-gradient(to bottom,rgba(0,0,0,0.85) 0%,transparent 100%);
+  backdrop-filter:blur(2px);
+  transition:background 0.3s;
+}
+nav.scrolled{background:rgba(20,20,20,0.97);}
+.nav-logo{font-family:'Archivo Black',sans-serif;font-size:22px;color:var(--red);letter-spacing:-0.02em;cursor:pointer;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{color:#ccc;text-decoration:none;font-size:13px;font-weight:500;letter-spacing:0.05em;transition:color .2s;}
+.nav-links a:hover{color:#fff;}
+.nav-cta{
+  background:var(--red);color:#fff;padding:8px 20px;
+  font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;
+  text-decoration:none;transition:background .2s;
+}
+.nav-cta:hover{background:#b0060f;}
+
+/* HERO */
+.hero{
+  position:relative;height:95vh;min-height:600px;
+  display:flex;align-items:center;
+  padding:120px 64px 80px;
+  overflow:hidden;
+}
+.hero-portrait{
+  position:absolute;right:0;top:0;bottom:0;width:55%;
+  background:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=85&fit=crop&crop=top') center top/cover no-repeat;
+  z-index:0;
+}
+.hero-portrait::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to right, var(--black) 0%, rgba(20,20,20,0.7) 50%, rgba(20,20,20,0.1) 100%);
+}
+.hero-portrait::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top, var(--black) 0%, transparent 40%);
+}
+.hero-content{position:relative;z-index:10;max-width:600px;}
+.hero-tag{
+  font-size:10px;font-weight:700;letter-spacing:0.35em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:16px;
+}
+.hero-title{
+  font-family:'Archivo Black',sans-serif;
+  font-size:clamp(48px,7vw,96px);
+  line-height:0.92;letter-spacing:-0.02em;
+  color:#fff;margin-bottom:12px;
+}
+.hero-title span{color:var(--red);}
+.hero-role{
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;font-style:italic;font-weight:300;
+  color:#ccc;margin-bottom:24px;letter-spacing:0.04em;
+}
+.hero-bio{
+  font-size:13px;line-height:1.85;color:var(--muted);
+  font-weight:300;margin-bottom:32px;max-width:480px;
+}
+.hero-bio strong{color:#fff;font-weight:600;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{
+  display:flex;align-items:center;gap:8px;
+  background:#fff;color:#000;padding:11px 24px;
+  font-size:13px;font-weight:700;cursor:pointer;
+  border:none;transition:background .2s;
+}
+.btn-primary:hover{background:#ddd;}
+.btn-secondary{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(120,120,120,0.3);color:#fff;padding:11px 24px;
+  font-size:13px;font-weight:700;cursor:pointer;
+  border:none;backdrop-filter:blur(8px);transition:background .2s;
+  text-decoration:none;
+}
+.btn-secondary:hover{background:rgba(120,120,120,0.5);}
+.hero-stats{
+  display:flex;gap:40px;margin-top:40px;
+  padding-top:32px;border-top:1px solid rgba(255,255,255,0.1);
+}
+.h-stat-num{
+  font-family:'Archivo Black',sans-serif;
+  font-size:36px;color:#fff;line-height:1;
+}
+.h-stat-num span{color:var(--red);}
+.h-stat-label{font-size:10px;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase;margin-top:4px;}
+
+/* MAIN CONTENT */
+main{position:relative;z-index:20;padding:0 64px 80px;}
+
+/* ROW */
+.row{margin-bottom:48px;}
+.row-title{
+  font-size:20px;font-weight:700;color:#fff;
+  letter-spacing:0.03em;margin-bottom:16px;
+}
+.row-title span{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:18px;color:var(--muted);margin-left:10px;}
+.cards-track{
+  display:flex;gap:12px;
+  overflow-x:auto;padding-bottom:16px;
+  scroll-snap-type:x mandatory;
+}
+/* CARD */
+.card{
+  flex:none;width:300px;
+  aspect-ratio:16/9;
+  background:var(--card);
+  position:relative;overflow:hidden;cursor:pointer;
+  scroll-snap-align:start;
+  transition:transform .3s ease,box-shadow .3s ease,z-index .3s;
+}
+.card:hover{transform:scale(1.08);z-index:50;box-shadow:0 20px 60px rgba(0,0,0,0.8);}
+.card-bg{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;
+  transition:opacity .3s;
+}
+.card-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.3) 50%, transparent 100%);
+}
+.card-content{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:16px;z-index:2;
+}
+.card-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.card-match{font-size:11px;font-weight:700;}
+.card-pill{
+  font-size:9px;font-weight:700;letter-spacing:0.1em;
+  text-transform:uppercase;padding:3px 8px;border-radius:2px;
+}
+.card-name{font-family:'Archivo Black',sans-serif;font-size:12px;color:#fff;letter-spacing:0.05em;line-height:1.3;}
+.card-cat{font-size:10px;color:rgba(255,255,255,0.5);margin-top:3px;font-weight:400;}
+
+/* WIDE CARD (Brand Identity) */
+.card-wide{width:360px;}
+
+/* MODAL */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,0.82);backdrop-filter:blur(12px);
+  display:none;justify-content:center;align-items:flex-start;
+  padding:40px 16px 60px;overflow-y:auto;
+}
+.modal-backdrop.open{display:flex;}
+.modal-box{
+  background:var(--card);width:100%;max-width:900px;
+  border-radius:6px;overflow:hidden;position:relative;
+  box-shadow:0 40px 120px rgba(0,0,0,0.9);
+  border:1px solid rgba(255,255,255,0.06);
+  animation:modalIn .25s ease;
+}
+@keyframes modalIn{from{opacity:0;transform:scale(0.95) translateY(20px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.modal-close{
+  position:absolute;top:16px;right:16px;z-index:10;
+  background:rgba(0,0,0,0.7);color:#fff;border:none;
+  width:36px;height:36px;border-radius:50%;font-size:18px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.modal-close:hover{background:#000;}
+.modal-banner{
+  height:280px;position:relative;
+  display:flex;align-items:flex-end;padding:32px;
+  overflow:hidden;
+}
+.modal-banner-bg{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+}
+.modal-banner-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,var(--card) 0%,rgba(24,24,24,0.6) 40%,rgba(24,24,24,0.2) 100%);
+}
+.modal-banner-content{position:relative;z-index:2;}
+.modal-brand-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:5px 12px;margin-bottom:12px;
+  border-radius:2px;font-size:10px;font-weight:700;
+  letter-spacing:0.15em;text-transform:uppercase;
+}
+.modal-title{
+  font-family:'Archivo Black',sans-serif;
+  font-size:clamp(22px,3vw,36px);color:#fff;
+  line-height:1.1;letter-spacing:-0.01em;
+}
+.modal-subtitle{font-size:11px;color:var(--muted);letter-spacing:0.2em;text-transform:uppercase;margin-top:6px;}
+.modal-body{
+  display:grid;grid-template-columns:1fr 280px;gap:0;
+}
+.modal-left{padding:32px;}
+.modal-section-label{
+  font-size:10px;font-weight:700;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:10px;
+}
+.modal-text{font-size:13px;line-height:1.85;color:#ccc;font-weight:300;margin-bottom:24px;}
+.modal-text strong{color:#fff;font-weight:600;}
+.modal-bullets{list-style:none;margin-bottom:24px;}
+.modal-bullets li{
+  font-size:12px;line-height:1.8;color:#bbb;font-weight:300;
+  padding-left:18px;position:relative;margin-bottom:4px;
+}
+.modal-bullets li::before{content:'—';position:absolute;left:0;color:var(--muted);}
+.modal-bullets li strong{color:#fff;font-weight:500;}
+.modal-right{
+  background:rgba(0,0,0,0.35);border-left:1px solid rgba(255,255,255,0.06);
+  padding:32px 24px;display:flex;flex-direction:column;gap:28px;
+}
+.modal-metric-num{
+  font-family:'Archivo Black',sans-serif;
+  font-size:40px;line-height:1;margin-bottom:8px;
+}
+.modal-metric-label{font-size:11px;color:var(--muted);font-weight:400;margin-top:4px;}
+.modal-bar-wrap{margin-top:10px;}
+.modal-bar-track{height:3px;background:rgba(255,255,255,0.1);overflow:hidden;}
+.modal-bar-fill{height:100%;width:0;transition:width 1.2s cubic-bezier(.25,1,.5,1);}
+/* Radial in modal */
+.modal-radials{display:flex;gap:16px;flex-wrap:wrap;}
+.modal-radial{text-align:center;}
+.modal-radial svg{width:56px;height:56px;}
+.modal-radial-label{font-size:9px;color:var(--muted);margin-top:4px;letter-spacing:0.1em;text-transform:uppercase;}
+.modal-radial-val{font-family:'Archivo Black',sans-serif;font-size:13px;color:#fff;}
+.modal-meta-table{font-size:12px;color:var(--muted);}
+.modal-meta-table div{margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.06);}
+.modal-meta-table div:last-child{border-bottom:none;}
+.modal-meta-table strong{color:#fff;font-weight:600;display:block;margin-bottom:2px;}
+/* KPI Pills */
+.kpi-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.kpi-pill{
+  font-size:10px;font-weight:600;letter-spacing:0.08em;
+  padding:5px 12px;border-radius:2px;
+}
+
+/* SKILLS SECTION */
+.skills-section{
+  background:var(--card);padding:64px;
+  margin:0 -64px 0;
+  border-top:1px solid rgba(255,255,255,0.06);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:40px;}
+.skill-block-title{font-size:11px;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.skill-tag{
+  padding:7px 14px;border:1px solid rgba(255,255,255,0.12);
+  font-size:11px;font-weight:500;color:#bbb;
+  letter-spacing:0.06em;cursor:default;
+  transition:all .2s;
+}
+.skill-tag:hover{border-color:rgba(229,9,20,0.5);color:#fff;}
+
+/* EXPERIENCE SECTION */
+.exp-section{padding:64px 0;}
+.exp-item{
+  display:grid;grid-template-columns:200px 1fr;
+  gap:40px;padding:40px 0;
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+.exp-period{font-size:11px;font-weight:600;letter-spacing:0.12em;color:var(--red);display:block;margin-bottom:6px;}
+.exp-co{font-size:11px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;}
+.exp-role{font-family:'Archivo Black',sans-serif;font-size:22px;color:#fff;margin-bottom:16px;letter-spacing:-0.01em;}
+.exp-pts{list-style:none;}
+.exp-pts li{font-size:13px;line-height:1.8;color:#bbb;padding-left:18px;position:relative;margin-bottom:6px;font-weight:300;}
+.exp-pts li::before{content:'—';position:absolute;left:0;color:var(--muted);}
+.exp-pts li strong{color:#fff;font-weight:600;}
+
+/* CONTACT */
+.contact-section{
+  text-align:center;padding:100px 64px;
+  background:linear-gradient(to bottom, var(--black), #0d0d0d);
+}
+.contact-headline{
+  font-family:'Archivo Black',sans-serif;
+  font-size:clamp(40px,6vw,80px);color:#fff;
+  line-height:0.95;letter-spacing:-0.02em;margin-bottom:48px;
+}
+.contact-headline .cormorant{font-size:1.05em;color:var(--red);}
+.contact-cards{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;}
+.contact-card{
+  background:var(--card);border:1px solid rgba(255,255,255,0.08);
+  padding:24px 32px;text-align:left;min-width:200px;
+}
+.c-label{font-size:9px;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--red);margin-bottom:8px;}
+.c-val{font-size:15px;color:#fff;font-weight:500;}
+
+/* FOOTER */
+footer{
+  padding:20px 64px;border-top:1px solid rgba(255,255,255,0.06);
+  display:flex;justify-content:space-between;
+  font-size:11px;color:var(--muted);letter-spacing:0.1em;
+}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  nav{padding:14px 20px;}
+  .nav-links,.nav-cta{display:none;}
+  .hero,.main,section,main,.skills-section,.contact-section,footer{padding-left:20px;padding-right:20px;}
+  main{padding-left:20px;padding-right:20px;}
+  .skills-section{margin:0 -20px 0;}
+  .hero-portrait{width:100%;opacity:0.25;}
+  .hero-stats{flex-wrap:wrap;gap:24px;}
+  .modal-body{grid-template-columns:1fr;}
+  .modal-right{border-left:none;border-top:1px solid rgba(255,255,255,0.06);}
+  .exp-item{grid-template-columns:1fr;gap:12px;}
+  .skills-grid{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:8px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">THANG LE</div>
+  <ul class="nav-links">
+    <li><a href="#mega-campaigns">Mega Campaigns</a></li>
+    <li><a href="#brand-launch">Brand Launch</a></li>
+    <li><a href="#creative">Creative Strategy</a></li>
+    <li><a href="#experience-section">Experience</a></li>
+  </ul>
+  <a href="mailto:thang.erous2311@gmail.com" class="nav-cta">Contact Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-portrait"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Featured Executive Summary · 2026</div>
+    <h1 class="hero-title">QUOC<br>THANG<br><span>LE</span></h1>
+    <p class="hero-role">Account & Commercial Manager</p>
+    <p class="hero-bio">
+      Results-oriented professional with <strong>6+ years of expertise</strong> spanning premium Marketing Agencies and Brand Operations. Proven track record orchestrating multi-channel campaigns, <strong>retaining 100% of high-value client accounts</strong>, and driving multi-billion VND revenues in E-commerce — with net profit margins up to <strong>54%</strong>.
+    </p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="openModal('lucie-mega-live')">
+        ▶ &nbsp;View Top Project
+      </button>
+      <a href="tel:+84799420202" class="btn-secondary">ⓘ &nbsp;Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="h-stat-num">85<span>B</span></div>
+        <div class="h-stat-label">VND Peak Revenue / Session</div>
+      </div>
+      <div>
+        <div class="h-stat-num">54<span>%</span></div>
+        <div class="h-stat-label">Max Net Profit Margin</div>
+      </div>
+      <div>
+        <div class="h-stat-num">100<span>%</span></div>
+        <div class="h-stat-label">Client Retention Rate</div>
+      </div>
+      <div>
+        <div class="h-stat-num">6<span>+</span></div>
+        <div class="h-stat-label">Years of Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main>
+
+<!-- ROW 1: MEGA CAMPAIGNS -->
+<section id="mega-campaigns" class="row reveal">
+  <div class="row-title">
+    🔥 Top Trending: Mega Campaigns & Commercial Growth
+    <span class="cormorant">— record-breaking revenues</span>
+  </div>
+  <div class="cards-track no-scroll">
+
+    <!-- Lucie x Tuan Duong -->
+    <div class="card card-wide" onclick="openModal('lucie-mega-live')">
+      <div class="card-bg" style="background:linear-gradient(135deg,#1a0a1a,#3a1240,#1a0520);"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <div class="card-meta">
+          <span class="card-match" style="color:#E8A0D0;">98% Match</span>
+          <span class="card-pill" style="background:rgba(232,160,208,0.18);color:#E8A0D0;">68B–85B VND</span>
+        </div>
+        <div class="card-name">LUCIE × TUAN DUONG MEGA LIVE</div>
+        <div class="card-cat">FMCG · Personal Care · Live Commerce</div>
+      </div>
+    </div>
+
+    <!-- Lotte Xylitol -->
+    <div class="card" onclick="openModal('lotte-xylitol')">
+      <div class="card-bg" style="background:linear-gradient(135deg,#0d1a0d,#1a3a1a,#0a2010);"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <div class="card-meta">
+          <span class="card-match" style="color:#7AB87A;">95% Match</span>
+          <span class="card-pill" style="background:rgba(122,184,122,0.18);color:#7AB87A;">54% Margin</span>
+        </div>
+        <div class="card-name">LOTTE XYLITOL AR FILTER</div>
+        <div class="card-cat">FMCG · Confectionery · Facebook</div>
+      </div>
+    </div>
+
+    <!-- MoMo Lac Xi -->
+    <div class="card card-wide" onclick="openModal('momo-lac-xi')">
+      <div class="card-bg" style="background:linear-gradient(135deg,#1a0a10,#4a1028,#1a0510);"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <div class="card-meta">
+          <span class="card-match" style="color:#E0559A;">96% Match</span>
+          <span class="card-pill" style="background:rgba(224,85,154,0.18);color:#E0559A;">112% KPI</span>
+        </div>
+        <div class="card-name">MOMO LAC XI TET 2020</div>
+        <div class="card-cat">Fintech · Digital Banking · Facebook</div>
+      </div>
+    </div>
+
+    <!-- Ajinomoto -->
+    <div class="card" onclick="openModal('ajinomoto')">
+      <div class="card-bg" style="background:linear-gradient(135deg,#1a0a00,#4a2000,#200a00);"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <div class="card-meta">
+          <span class="card-match" style="color:#E8A060;">94% Match</span>
+          <span class="card-pill" style="background:rgba(232,160,96,0.18);color:#E8A060;">3.3M Views</span>
+        </div>
+        <div class="card-name">CUNG NEM HANH PHUC</div>
+        <div class="card-cat">FMCG · Food & Seasonings · YouTube</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ROW 2: BRAND LAUNCH -->
+<section id="brand-launch" class="row reveal">
+  <div class="row-title">
+    🚀 Strategic Brand Launch & Operations
+    <span class="cormorant">— market entry expertise</span>
+  </div>
+  <div class="cards-track no-scroll">
+
+    <!-- namuSum -->
+    <div class="card card-wide" onclick="openModal('namusum')">
+      <div class="card-bg" style="background:linear-gradient(135deg,#0d1a0d,#1e3a1e,#0a2010);"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <div class="card-meta">
+          <span class="card-match" style="color:#7AB87A;">97% Match</span>
+          <span class="card-pill" style="background:rgba(122,184,122,0.18);color:#7AB87A;">100% Legal</span>
+        </div>
+        <div class="card-name">NAMUSUM K-BEAUTY MARKET ENTRY</div>
+        <div class="card-cat">FMCG · Beauty & Personal Care · TikTok</div>
+      </div>
+    </div>
+
+    <!-- Lucie Deal Upsell -->
+    <div class="card" onclick="openModal('dermacosmetics-upsell')">
+      <div class="card-bg" style="background:linear-gradient(135deg,#0a1520,#102040,#050f18);"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <div class="card-meta">
+          <span class="card-match" style="color:#6AABFF;">93% Match</span>
+          <span class="card-pill" style="background:rgba(106,171,255,0.18);color:#6AABFF;">+62.5% Deal</span>
+        </div>
+        <div class="card-name">DERMACOSMETICS UPSELL</div>
+        <div class="card-cat">Partnership · B2B Commercial Negotiation</div>
+      </div>
+    </div>
+
+    <!-- One Republic / Heineken -->
+    <div class="card card-wide" onclick="openModal('heineken')">
+      <div class="card-bg" style="background:linear-gradient(135deg,#051505,#0a2a0a,#041004);"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <div class="card-meta">
+          <span class="card-match" style="color:#00A651;">92% Match</span>
+          <span class="card-pill" style="background:rgba(0,166,81,0.18);color:#00A651;">Client Approved</span>
+        </div>
+        <div class="card-name">HEINEKEN VIRTUAL CHARACTER DESIGN</div>
+        <div class="card-cat">FMCG · Alcoholic Beverages · Internal LMS</div>
+      </div>
+    </div>
+
+    <!-- KOL Viet Monthly Revenue -->
+    <div class="card" onclick="openModal('kolviet')">
+      <div class="card-bg" style="background:linear-gradient(135deg,#10050a,#280a1a,#180510);"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <div class="card-meta">
+          <span class="card-match" style="color:#FF9EBA;">91% Match</span>
+          <span class="card-pill" style="background:rgba(255,158,186,0.18);color:#FF9EBA;">1.2B/Month</span>
+        </div>
+        <div class="card-name">KOL VIET KEY ACCOUNTS</div>
+        <div class="card-cat">Multi-Brand · MicroAd Vietnam Ecosystem</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ROW 3: CREATIVE STRATEGY -->
+<section id="creative" class="row reveal">
+  <div class="row-title">
+    🎨 Creative Strategy & Influencer Campaigns
+    <span class="cormorant">— storytelling at scale</span>
+  </div>
+  <div class="cards-track no-scroll">
+
+    <!-- Dorco -->
+    <div class="card" onclick="openModal('dorco')">
+      <div class="card-bg" style="background:linear-gradient(135deg,#050d1a,#0a2040,#050f20);"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <div class="card-meta">
+          <span class="card-match" style="color:#F5C842;">93% Match</span>
+          <span class="card-pill" style="background:rgba(245,200,66,0.18);color:#F5C842;">+12% Traffic</span>
+        </div>
+        <div class="card-name">DORCO — THERE'S GOOD IN EVERYDAY</div>
+        <div class="card-cat">FMCG · Men's Grooming · Instagram</div>
+      </div>
+    </div>
+
+    <!-- Monster Energy -->
+    <div class="card card-wide" onclick="openModal('monster')">
+      <div class="card-bg" style="background:linear-gradient(135deg,#0a1500,#1e3800,#0a1500);"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <div class="card-meta">
+          <span class="card-match" style="color:#89D100;">90% Match</span>
+          <span class="card-pill" style="background:rgba(137,209,0,0.18);color:#89D100;">121K+ Engaged</span>
+        </div>
+        <div class="card-name">MONSTER ENERGY LOCO MANGO LAUNCH</div>
+        <div class="card-cat">FMCG · Beverage · Instagram / Facebook</div>
+      </div>
+    </div>
+
+    <!-- Mong Tinh Kiem -->
+    <div class="card" onclick="openModal('mongtinh')">
+      <div class="card-bg" style="background:linear-gradient(135deg,#0a0520,#1a1040,#0d0820);"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <div class="card-meta">
+          <span class="card-match" style="color:#A0A0FF;">89% Match</span>
+          <span class="card-pill" style="background:rgba(160,160,255,0.18);color:#A0A0FF;">10-Day Deploy</span>
+        </div>
+        <div class="card-name">MONG TINH KIEM GAME PUBLISHING TVC</div>
+        <div class="card-cat">Gaming · MMORPG · Social & OOH</div>
+      </div>
+    </div>
+
+    <!-- Lifebuoy -->
+    <div class="card" onclick="openModal('lifebuoy')">
+      <div class="card-bg" style="background:linear-gradient(135deg,#1a0500,#4a0a00,#200500);"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <div class="card-meta">
+          <span class="card-match" style="color:#FF6B35;">88% Match</span>
+          <span class="card-pill" style="background:rgba(255,107,53,0.18);color:#FF6B35;">National Impact</span>
+        </div>
+        <div class="card-name">LIFEBUOY — PHONG CHONG BENH SOI 2024</div>
+        <div class="card-cat">FMCG · Personal Care · TikTok</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div class="skills-section reveal" id="skills">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;">
+    <div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--red);margin-bottom:12px;">Profile</div>
+      <h2 style="font-family:'Archivo Black',sans-serif;font-size:clamp(32px,4vw,52px);color:#fff;line-height:1;letter-spacing:-0.02em;margin-bottom:20px;">CORE<br>COMPETENCIES</h2>
+      <p style="font-size:13px;line-height:1.85;color:var(--muted);font-weight:300;max-width:460px;">
+        Bachelor of Public Relations & Communication — <strong style="color:#fff;">Van Lang University, 2015–2019.</strong>
+        6+ years bridging creative vision and commercial results across FMCG, Fintech, Gaming, and Beauty categories.
+      </p>
+    </div>
+    <div class="skills-grid">
+      <div>
+        <div class="skill-block-title">Hard Skills</div>
+        <div class="skill-tags">
+          <span class="skill-tag">CRM</span>
+          <span class="skill-tag">Strategic Planning</span>
+          <span class="skill-tag">Data Analytics</span>
+          <span class="skill-tag">Project Management</span>
+          <span class="skill-tag">Market Insights</span>
+          <span class="skill-tag">E-commerce Operations</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-block-title">Soft Skills</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Stakeholder Negotiation</span>
+          <span class="skill-tag">Active Listening</span>
+          <span class="skill-tag">Conflict Resolution</span>
+          <span class="skill-tag">Critical Thinking</span>
+          <span class="skill-tag">Presentation</span>
+          <span class="skill-tag">Team Leadership</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience-section" class="exp-section reveal">
+  <div style="font-size:11px;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--red);margin-bottom:12px;">Career</div>
+  <h2 style="font-family:'Archivo Black',sans-serif;font-size:clamp(32px,4vw,52px);color:#fff;line-height:1;letter-spacing:-0.02em;margin-bottom:48px;">PROFESSIONAL<br>EXPERIENCE</h2>
+
+  <div class="exp-item">
+    <div><span class="exp-period">May 2025 — Present</span><div class="exp-co">Thien Dang Thao</div></div>
+    <div>
+      <div class="exp-role">Project Manager</div>
+      <ul class="exp-pts">
+        <li>Spearheaded brand positioning and go-to-market strategies, delivering Brand Guidelines, POSM systems, and a <strong>12-month launch roadmap</strong>.</li>
+        <li>Managed end-to-end product licensing ensuring <strong>100% legal compliance</strong> across all imported SKUs.</li>
+        <li>Established B2B partnership models and retail policies for <strong>5+ major agencies</strong>.</li>
+        <li>Built and mentored agile in-house Marketing team with KPI tracking, reporting directly to Board.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div><span class="exp-period">Feb — May 2025</span><div class="exp-co">Lucie – Tuan Duong</div></div>
+    <div>
+      <div class="exp-role">Campaign Specialist</div>
+      <ul class="exp-pts">
+        <li>Led 03 Shopee Mega Live campaigns achieving record revenues of <strong>68B–85B VND per 16-hour session</strong>.</li>
+        <li>Upscaled Dermacosmetics partnership from 800M to <strong>1.3B VND (+62.5%)</strong> via strategic consulting.</li>
+        <li>Built sponsorship packages generating <strong>2.5B+ VND monthly booking revenue</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div><span class="exp-period">Feb — Oct 2024</span><div class="exp-co">One Republic</div></div>
+    <div>
+      <div class="exp-role">Account Manager</div>
+      <ul class="exp-pts">
+        <li>Led dedicated Account team of <strong>3 subordinates</strong> — quality deliverables and collaborative culture.</li>
+        <li>Acquired and managed strategic partnerships with <strong>Heineken and Lai Phu Food</strong>.</li>
+        <li>Supervised full project lifecycle from brainstorming to video production.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div><span class="exp-period">Sep 2019 — Apr 2022</span><div class="exp-co">KOL Viet</div></div>
+    <div>
+      <div class="exp-role">Senior Account Executive</div>
+      <ul class="exp-pts">
+        <li>Managed MicroAd Vietnam accounts (Ajinomoto, LOTTE, MoMo, Monster Energy) — <strong>800M–1.2B VND/month</strong>.</li>
+        <li>LOTTE Xylitol AR Filter: <strong>54% net profit margin</strong> via strategic platform selection.</li>
+        <li>Directed Mong Tinh Kiem TVC within a compressed <strong>10-day timeline</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div><span class="exp-period">Apr 2022 — Nov 2023</span><div class="exp-co">Hot Talent</div></div>
+    <div>
+      <div class="exp-role">Associate Account Manager</div>
+      <ul class="exp-pts">
+        <li>Campaigns for LOTTE WOW!Mint and DORCO — <strong>100K+ average engagements per campaign</strong>, 38% net profit margin.</li>
+        <li>Leveraged platform insights to consistently maximize ROI for key accounts.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div><span class="exp-period">Oct 2018 — Apr 2019</span><div class="exp-co">Fortune Media</div></div>
+    <div>
+      <div class="exp-role">Account Executive</div>
+      <ul class="exp-pts">
+        <li>Managed full campaign lifecycle from initial briefing to execution and performance reporting.</li>
+        <li>Facilitated communication between clients and Creative teams, optimizing brand alignment.</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<!-- CONTACT -->
+<section class="contact-section reveal">
+  <h2 class="contact-headline">
+    LET'S CREATE<br>THE NEXT <span class="cormorant">MILESTONE</span><br>TOGETHER.
+  </h2>
+  <div class="contact-cards">
+    <div class="contact-card">
+      <div class="c-label">Phone</div>
+      <div class="c-val">+84 79 942 0202</div>
+    </div>
+    <div class="contact-card">
+      <div class="c-label">Email</div>
+      <div class="c-val">thang.erous2311@gmail.com</div>
+    </div>
+    <div class="contact-card">
+      <div class="c-label">Location</div>
+      <div class="c-val">Ho Chi Minh City</div>
+    </div>
+    <div class="contact-card">
+      <div class="c-label">Expertise</div>
+      <div class="c-val">Account & Commercial Mgmt</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Quoc Thang Le — All rights reserved</span>
+  <span>Account & Commercial Manager · HCMC</span>
+</footer>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-backdrop" id="modal" onclick="handleBackdropClick(event)">
+  <div class="modal-box" id="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-banner">
+      <div class="modal-banner-bg" id="m-bg"></div>
+      <div class="modal-banner-overlay" id="m-overlay"></div>
+      <div class="modal-banner-content">
+        <div class="modal-brand-badge" id="m-badge"></div>
+        <div class="modal-title" id="m-title"></div>
+        <div class="modal-subtitle" id="m-sub"></div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-left">
+        <div class="modal-section-label">The Challenge</div>
+        <div class="modal-text" id="m-challenge"></div>
+        <div class="modal-section-label">Key Responsibilities</div>
+        <ul class="modal-bullets" id="m-resp"></ul>
+        <div class="modal-section-label">Key Results</div>
+        <div class="kpi-grid" id="m-kpis"></div>
+      </div>
+      <div class="modal-right">
+        <div>
+          <div class="modal-section-label">Primary Metric</div>
+          <div class="modal-metric-num" id="m-num"></div>
+          <div class="modal-metric-label" id="m-num-label"></div>
+          <div class="modal-bar-wrap">
+            <div class="modal-bar-track">
+              <div class="modal-bar-fill" id="m-bar"></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="modal-section-label" style="margin-bottom:12px;">Performance Indicators</div>
+          <div class="modal-radials" id="m-radials"></div>
+        </div>
+        <div class="modal-meta-table" id="m-meta"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ DATA ============
+const PROJECTS = {
+  'lucie-mega-live': {
+    title: 'LUCIE × TUAN DUONG MEGA LIVE',
+    sub: 'FMCG | Personal Care | Live Commerce · 2025',
+    badge: { label: 'Lucie – Tuan Duong', color: '#E8A0D0', bg: 'rgba(232,160,208,0.15)' },
+    bg: 'linear-gradient(135deg,#1a0a1a,#3a1240,#1a0520)',
+    challenge: 'Orchestrating high-stakes E-commerce Mega Live campaigns with multi-billion VND revenue targets under intense real-time operational pressure. Required structuring dynamic commercial partnership packages, managing cross-functional technical setups, and ensuring 100% on-site readiness with elite talent networks.',
+    resp: [
+      'Spearheaded end-to-end execution of <strong>03 Shopee Mega Live campaigns</strong>, driving 360° strategy',
+      'Negotiated exclusive brand deals & Shopee/TikTok Live mechanics generating <strong>2.5B+ VND monthly booking revenue</strong>',
+      'Upscaled Dermacosmetics partnership from 800M to <strong>1.3B VND (+62.5%)</strong> via value-based consulting',
+      'Orchestrated on-site supervision with Social Elite and production crews for full session readiness',
+      'Led full lifecycle from initial brief, talent scheduling, contract negotiation to final debt collection'
+    ],
+    kpis: [
+      { label: '68B–85B VND / Session', color: '#E8A0D0' },
+      { label: '2.5B+ VND Monthly Revenue', color: '#E8A0D0' },
+      { label: '+62.5% Deal Upsell', color: '#E8A0D0' },
+      { label: '3 Mega Lives Executed', color: '#E8A0D0' }
+    ],
+    metricNum: '85B VND', metricNumColor: '#E8A0D0',
+    metricLabel: 'Peak Revenue per 16-hour Session',
+    barWidth: '100', barColor: 'linear-gradient(to right,#9b5aab,#E8A0D0)',
+    radials: [
+      { pct: 100, label: 'Session Capacity', val: '100%', color: '#E8A0D0' },
+      { pct: 62, label: 'Deal Upsell', val: '+62.5%', color: '#E8A0D0' },
+      { pct: 85, label: 'Booking Rev', val: '2.5B+', color: '#E8A0D0' }
+    ],
+    meta: [
+      { k: 'Client / Brand', v: 'Lucie – Tuan Duong' },
+      { k: 'Role', v: 'Campaign Specialist' },
+      { k: 'Timeline', v: 'Feb – May 2025' },
+      { k: 'Channel', v: 'Shopee Mega Live · TikTok Live' }
+    ]
+  },
+  'lotte-xylitol': {
+    title: 'LOTTE XYLITOL AR FILTER',
+    sub: 'FMCG | Confectionery · 2021',
+    badge: { label: 'LOTTE', color: '#E31837', bg: 'rgba(227,24,55,0.15)' },
+    bg: 'linear-gradient(135deg,#0d1a0d,#1a3a1a,#0a2010)',
+    challenge: 'Leveraging an AR Filter mechanic during pandemic limitations to drive product trial and digital engagement for LOTTE Xylitol. Required strategic platform selection and negotiation to maximize margin while achieving digital virality targets.',
+    resp: [
+      'Orchestrated LOTTE Xylitol AR Filter campaign during the pandemic period',
+      'Strategic platform selection delivering a <strong>54% net profit margin</strong>',
+      'Managed KOL/influencer network deployment for mass digital amplification',
+      'Tracked and reported performance metrics with real-time tactical adjustments'
+    ],
+    kpis: [
+      { label: '54% Net Profit Margin', color: '#7AB87A' },
+      { label: '100K+ Avg Engagements', color: '#7AB87A' },
+      { label: 'Strategic Negotiation Win', color: '#7AB87A' }
+    ],
+    metricNum: '54%', metricNumColor: '#7AB87A',
+    metricLabel: 'Net Profit Margin — Campaign Record',
+    barWidth: '54', barColor: 'linear-gradient(to right,#2a7a2a,#7AB87A)',
+    radials: [
+      { pct: 54, label: 'Net Margin', val: '54%', color: '#7AB87A' },
+      { pct: 100, label: 'KOL Delivery', val: '100%', color: '#7AB87A' }
+    ],
+    meta: [
+      { k: 'Client / Brand', v: 'LOTTE Xylitol' },
+      { k: 'Role', v: 'Senior Account Executive' },
+      { k: 'Agency', v: 'KOL Viet' },
+      { k: 'Channel', v: 'Facebook · AR Filter' }
+    ]
+  },
+  'momo-lac-xi': {
+    title: 'MOMO LAC XI TET 2020',
+    sub: 'Fintech | Digital Banking | Facebook · 2020',
+    badge: { label: 'MoMo', color: '#E0559A', bg: 'rgba(224,85,154,0.15)' },
+    bg: 'linear-gradient(135deg,#1a0a10,#4a1028,#1a0510)',
+    challenge: 'Outperforming the previous season\'s massive success to retain existing users while capturing mass market during a highly competitive Tet holiday. Required innovating game mechanics to digitize traditional customs and stringently managing public sentiment.',
+    resp: [
+      'Strategically selected prominent KOLs to drive massive user traction during Tet',
+      'Innovated game mechanics to digitize traditional "Lac Xi" customs for digital audiences',
+      'Managed public sentiment and potential communication risks in real-time',
+      'Deployed optimized content distribution strategy across KOL networks',
+      'Delivered <strong>1,248,000+ total engagements — 112% of KPI target</strong>'
+    ],
+    kpis: [
+      { label: '1,248,000+ Engagements', color: '#E0559A' },
+      { label: '112% of KPI Target', color: '#E0559A' },
+      { label: 'Above Season-Prior Result', color: '#E0559A' }
+    ],
+    metricNum: '112%', metricNumColor: '#E0559A',
+    metricLabel: 'KPI Achievement vs Target',
+    barWidth: '100', barColor: 'linear-gradient(to right,#a50064,#E0559A)',
+    radials: [
+      { pct: 100, label: 'KPI Target', val: '112%', color: '#E0559A' },
+      { pct: 80, label: 'Engagement', val: '1.24M+', color: '#E0559A' }
+    ],
+    meta: [
+      { k: 'Client / Brand', v: 'MoMo Fintech' },
+      { k: 'Role', v: 'Senior Account Executive' },
+      { k: 'Agency', v: 'KOL Viet' },
+      { k: 'Channel', v: 'Facebook · KOL Network' }
+    ]
+  },
+  'ajinomoto': {
+    title: 'CUNG NEM HANH PHUC',
+    sub: 'FMCG | Food & Seasonings | YouTube · 2021',
+    badge: { label: 'Ajinomoto', color: '#E31837', bg: 'rgba(227,24,55,0.15)' },
+    bg: 'linear-gradient(135deg,#1a0a00,#4a2000,#200a00)',
+    challenge: 'Reinforcing Ajinomoto\'s brand relevance as an everyday kitchen staple by encouraging younger audiences to cook home-cooked meals through a large-scale YouTube influencer campaign with top-tier Food YouTubers from S Channel and Creatory.',
+    resp: [
+      'Collaborated with top-tier Food YouTubers and lifestyle creators from S Channel and Creatory',
+      'Transformed traditional recipes into simple, accessible content for younger demographics',
+      'Seamlessly integrated the "Cung Nem Hanh Phuc" brand tagline across all content',
+      'Managed 6-week campaign execution with performance tracking across all videos'
+    ],
+    kpis: [
+      { label: '1.5M – 3.3M Views / Video', color: '#E8A060' },
+      { label: 'Massive Brand Affinity', color: '#E8A060' },
+      { label: '6-Week Sustained Campaign', color: '#E8A060' }
+    ],
+    metricNum: '3.3M', metricNumColor: '#E8A060',
+    metricLabel: 'Peak Views per Video in Campaign',
+    barWidth: '100', barColor: 'linear-gradient(to right,#6a3a00,#E8A060)',
+    radials: [
+      { pct: 100, label: 'Peak Views', val: '3.3M', color: '#E8A060' },
+      { pct: 45, label: 'Min Views', val: '1.5M', color: '#E8A060' }
+    ],
+    meta: [
+      { k: 'Client / Brand', v: 'Ajinomoto Vietnam' },
+      { k: 'Role', v: 'Senior Account Executive' },
+      { k: 'Agency', v: 'KOL Viet' },
+      { k: 'Channel', v: 'YouTube · S Channel · Creatory' }
+    ]
+  },
+  'namusum': {
+    title: 'NAMUSUM K-BEAUTY MARKET ENTRY',
+    sub: 'FMCG | Beauty & Personal Care | TikTok · 2025',
+    badge: { label: 'namuSum', color: '#7AB87A', bg: 'rgba(122,184,122,0.15)' },
+    bg: 'linear-gradient(135deg,#0d1a0d,#1e3a1e,#0a2010)',
+    challenge: 'Leading end-to-end local market-entry strategy for an imported K-Beauty brand from scratch — concurrently managing comprehensive brand positioning, strict product licensing compliance across multiple SKUs, and structuring sustainable B2B commercial frameworks for major agencies.',
+    resp: [
+      'Delivered comprehensive <strong>Brand Guidelines, POSM systems</strong>, and 12-month launch roadmap',
+      'Managed end-to-end Product Notification licensing ensuring <strong>100% legal compliance</strong>',
+      'Designed and launched E-commerce marketplace and official website operations',
+      'Established B2B partnership models and retail policies for <strong>5+ major agencies</strong>',
+      'Built and mentored agile in-house Marketing team with KPI tracking system'
+    ],
+    kpis: [
+      { label: '100% Legal Compliance', color: '#7AB87A' },
+      { label: '5+ Agency Partners', color: '#7AB87A' },
+      { label: 'Full Brand + E-comm Infrastructure', color: '#7AB87A' },
+      { label: '12-Month Roadmap Delivered', color: '#7AB87A' }
+    ],
+    metricNum: '100%', metricNumColor: '#7AB87A',
+    metricLabel: 'Legal Compliance — All Imported SKUs',
+    barWidth: '100', barColor: 'linear-gradient(to right,#2a5a2a,#7AB87A)',
+    radials: [
+      { pct: 100, label: 'Compliance', val: '100%', color: '#7AB87A' },
+      { pct: 100, label: 'Agencies', val: '5+', color: '#7AB87A' }
+    ],
+    meta: [
+      { k: 'Client / Brand', v: 'namuSum (Thien Dang Thao)' },
+      { k: 'Role', v: 'Project Manager' },
+      { k: 'Timeline', v: 'May 2025 – Present' },
+      { k: 'Channel', v: 'TikTok · E-commerce · B2B' }
+    ]
+  },
+  'dermacosmetics-upsell': {
+    title: 'DERMACOSMETICS PARTNERSHIP UPSELL',
+    sub: 'B2B Commercial Negotiation · 2025',
+    badge: { label: 'Lucie – Tuan Duong', color: '#6AABFF', bg: 'rgba(106,171,255,0.15)' },
+    bg: 'linear-gradient(135deg,#0a1520,#102040,#050f18)',
+    challenge: 'Upscaling a strategic Dermacosmetics brand partnership deal from its initial scope to a significantly expanded commercial agreement — requiring high-level stakeholder negotiation, value-based selling frameworks, and demonstrating measurable ROI to justify the increased investment.',
+    resp: [
+      'Identified and articulated expanded partnership value proposition to brand stakeholders',
+      'Deployed value-based selling and ROI modeling to justify increased investment',
+      'Negotiated deal expansion from <strong>800M to 1.3B VND (+62.5%)</strong>',
+      'Structured commercial mechanics for Shopee/TikTok Live exclusive brand deals'
+    ],
+    kpis: [
+      { label: '800M → 1.3B VND', color: '#6AABFF' },
+      { label: '+62.5% Deal Growth', color: '#6AABFF' },
+      { label: 'Strategic Consulting Win', color: '#6AABFF' }
+    ],
+    metricNum: '+62.5%', metricNumColor: '#6AABFF',
+    metricLabel: 'Partnership Deal Value Growth',
+    barWidth: '62', barColor: 'linear-gradient(to right,#1a3a6a,#6AABFF)',
+    radials: [
+      { pct: 62, label: 'Growth', val: '+62.5%', color: '#6AABFF' },
+      { pct: 100, label: 'Close Rate', val: '100%', color: '#6AABFF' }
+    ],
+    meta: [
+      { k: 'Client / Brand', v: 'Dermacosmetics Brand (LP)' },
+      { k: 'Role', v: 'Campaign Specialist' },
+      { k: 'Agency', v: 'Lucie – Tuan Duong' },
+      { k: 'Deal Value', v: '800M → 1.3B VND' }
+    ]
+  },
+  'heineken': {
+    title: 'HEINEKEN VIRTUAL CHARACTER DESIGN',
+    sub: 'FMCG | Alcoholic Beverages | Internal LMS · 2024',
+    badge: { label: 'Heineken × One Republic', color: '#00A651', bg: 'rgba(0,166,81,0.15)' },
+    bg: 'linear-gradient(135deg,#051505,#0a2a0a,#041004)',
+    challenge: 'Converting Heineken\'s dry internal training texts into engaging, non-traditional visual format. Required designing distinct 2D virtual characters illustrating corporate roles, managing production of 1 primary video (<5 mins) and 3 sub-videos (~90s) within strict brand guideline adherence.',
+    resp: [
+      'Led creative strategy and client briefs between Heineken stakeholders and production team',
+      'Managed 10-day alignment phase to develop character concepts from <strong>4 distinct sketch styles</strong>',
+      'Supervised 2D character design balancing next-gen appeal with Heineken brand compliance',
+      'Coordinated synchronized voice-over production for all 4 video outputs',
+      'Delivered exceptional client approval on first submission'
+    ],
+    kpis: [
+      { label: '4 Unique Character Styles', color: '#00A651' },
+      { label: 'Exceptional Client Approval', color: '#00A651' },
+      { label: '4 Videos Delivered On-Time', color: '#00A651' }
+    ],
+    metricNum: '4', metricNumColor: '#00A651',
+    metricLabel: 'Distinct Character Styles Developed',
+    barWidth: '100', barColor: 'linear-gradient(to right,#005a30,#00A651)',
+    radials: [
+      { pct: 100, label: 'Approval', val: '✓', color: '#00A651' },
+      { pct: 100, label: 'On-Time', val: '100%', color: '#00A651' }
+    ],
+    meta: [
+      { k: 'Client / Brand', v: 'Heineken Vietnam' },
+      { k: 'Role', v: 'Account Manager' },
+      { k: 'Agency', v: 'One Republic' },
+      { k: 'Timeline', v: 'Feb – Oct 2024' }
+    ]
+  },
+  'kolviet': {
+    title: 'KOL VIET KEY ACCOUNTS — MICROAD ECOSYSTEM',
+    sub: 'Multi-Brand | Agency · 2019–2022',
+    badge: { label: 'KOL Viet', color: '#FF9EBA', bg: 'rgba(255,158,186,0.15)' },
+    bg: 'linear-gradient(135deg,#10050a,#280a1a,#180510)',
+    challenge: 'Managing and growing a portfolio of major blue-chip accounts through MicroAd Vietnam\'s ecosystem — including Ajinomoto, LOTTE, MoMo, and Monster Energy — maintaining consistent high-volume monthly revenue while delivering campaign excellence.',
+    resp: [
+      'Acquired and nurtured <strong>Ajinomoto, LOTTE, MoMo, Monster Energy</strong> accounts via MicroAd Vietnam',
+      'Maintained consistent monthly revenue of <strong>800M – 1.2B VND</strong> across the portfolio',
+      'Orchestrated LOTTE Xylitol AR Filter campaign delivering <strong>54% net profit margin</strong>',
+      'Directed Mong Tinh Kiem TVC production within 10-day compressed timeline',
+      'Managed cross-regional logistics and health-pass compliance in post-pandemic period'
+    ],
+    kpis: [
+      { label: '800M – 1.2B VND / Month', color: '#FF9EBA' },
+      { label: '4 Major Brand Accounts', color: '#FF9EBA' },
+      { label: '54% Max Net Margin', color: '#FF9EBA' }
+    ],
+    metricNum: '1.2B', metricNumColor: '#FF9EBA',
+    metricLabel: 'VND Monthly Revenue — Peak Portfolio',
+    barWidth: '90', barColor: 'linear-gradient(to right,#7a0040,#FF9EBA)',
+    radials: [
+      { pct: 100, label: 'Retention', val: '100%', color: '#FF9EBA' },
+      { pct: 54, label: 'Net Margin', val: '54%', color: '#FF9EBA' },
+      { pct: 80, label: 'Revenue', val: '1.2B', color: '#FF9EBA' }
+    ],
+    meta: [
+      { k: 'Agency', v: 'KOL Viet' },
+      { k: 'Role', v: 'Senior Account Executive' },
+      { k: 'Timeline', v: 'Sep 2019 – Apr 2022' },
+      { k: 'Brands', v: 'Ajinomoto · LOTTE · MoMo · Monster' }
+    ]
+  },
+  'dorco': {
+    title: "DORCO — THERE'S GOOD IN EVERYDAY",
+    sub: 'FMCG | Men\'s Grooming | Instagram · 2022',
+    badge: { label: 'DORCO', color: '#F5C842', bg: 'rgba(245,200,66,0.15)' },
+    bg: 'linear-gradient(135deg,#050d1a,#0a2040,#050f20)',
+    challenge: 'Executing a 2-week product launch for DORCO by coordinating a synchronized feed takeover across 30+ male Instagram KOLs — requiring managing consistent visual storytelling and deploying a high-value 180M VND minigame campaign to drive and measure consumer traffic.',
+    resp: [
+      'Coordinated synchronized Instagram feed takeover across <strong>30+ male KOLs</strong>',
+      'Managed consistent visual storytelling and post scheduling for feed coherence',
+      'Deployed and monitored <strong>180M VND minigame campaign</strong> for consumer traffic',
+      'Achieved average <strong>~4K engagements per KOL post</strong>',
+      'Boosted overall campaign traffic <strong>12% above client expectations</strong>'
+    ],
+    kpis: [
+      { label: '30+ KOLs Coordinated', color: '#F5C842' },
+      { label: '~4K Engagements / Post', color: '#F5C842' },
+      { label: '+12% Above Traffic Target', color: '#F5C842' }
+    ],
+    metricNum: '+12%', metricNumColor: '#F5C842',
+    metricLabel: 'Campaign Traffic Above Client Target',
+    barWidth: '72', barColor: 'linear-gradient(to right,#7a6a00,#F5C842)',
+    radials: [
+      { pct: 100, label: 'KOL Delivery', val: '30+', color: '#F5C842' },
+      { pct: 80, label: 'Engagement', val: '~4K', color: '#F5C842' }
+    ],
+    meta: [
+      { k: 'Client / Brand', v: 'DORCO Men\'s Grooming' },
+      { k: 'Role', v: 'Associate Account Manager' },
+      { k: 'Agency', v: 'Hot Talent' },
+      { k: 'Channel', v: 'Instagram · Minigame' }
+    ]
+  },
+  'monster': {
+    title: 'MONSTER ENERGY — LOCO MANGO SOCIAL LAUNCH',
+    sub: 'FMCG | Beverage | Instagram / Facebook · 2020',
+    badge: { label: 'Monster Energy', color: '#89D100', bg: 'rgba(137,209,0,0.15)' },
+    bg: 'linear-gradient(135deg,#0a1500,#1e3800,#0a1500)',
+    challenge: 'Translating Monster Energy\'s Mango Loco high-vibrancy brief into a cohesive visual series — enforcing strict color-coded production (Orange, Yellow, Blue) across 22 strategic influencers while eliminating amateur elements and ensuring high energy without "commercialized" aesthetics.',
+    resp: [
+      'Curated and briefed <strong>22 strategic influencers</strong> on strict color-coded visual guidelines',
+      'Enforced quality control: eliminated amateur elements (selfies, blurry shots) per brand brief',
+      'Balanced brand energy and personal identity in every piece of creator content',
+      'Drove keyword trending and measured social engagement outcomes',
+      'Generated <strong>over 121,000 total social media engagements</strong>'
+    ],
+    kpis: [
+      { label: '22 Strategic Influencers', color: '#89D100' },
+      { label: '121,000+ Engagements', color: '#89D100' },
+      { label: 'Keyword Trending Achieved', color: '#89D100' }
+    ],
+    metricNum: '121K+', metricNumColor: '#89D100',
+    metricLabel: 'Total Social Media Engagements',
+    barWidth: '85', barColor: 'linear-gradient(to right,#3a6000,#89D100)',
+    radials: [
+      { pct: 85, label: 'Engagements', val: '121K+', color: '#89D100' },
+      { pct: 100, label: 'Influencers', val: '22', color: '#89D100' }
+    ],
+    meta: [
+      { k: 'Client / Brand', v: 'Monster Energy Vietnam' },
+      { k: 'Role', v: 'Senior Account Executive' },
+      { k: 'Agency', v: 'KOL Viet' },
+      { k: 'Channel', v: 'Instagram · Facebook' }
+    ]
+  },
+  'mongtinh': {
+    title: 'MONG TINH KIEM — GAME PUBLISHING TVC',
+    sub: 'Gaming | MMORPG | Social & OOH · 2021',
+    badge: { label: 'Mong Tinh Kiem', color: '#A0A0FF', bg: 'rgba(160,160,255,0.15)' },
+    bg: 'linear-gradient(135deg,#0a0520,#1a1040,#0d0820)',
+    challenge: 'Orchestrating a high-stakes local game launch requiring a premium TVC for cross-channel deployment during the chaotic post-pandemic phase — simultaneously scouting high-engagement talent matching game characters, fast-tracking scriptwriting, and coordinating cross-regional logistics with strict health pass verification.',
+    resp: [
+      'Scouted and selected high-engagement lead talent matching game character aesthetics',
+      'Fast-tracked scriptwriting and pre-production within compressed <strong>10-day timeline</strong>',
+      'Directed a grueling <strong>20.5-hour continuous shoot</strong> across locations',
+      'Managed cross-regional logistics with strict pandemic health-pass compliance',
+      'Supervised <strong>3-day post-production phase</strong> and OOH deployment monitoring'
+    ],
+    kpis: [
+      { label: '10-Day Full Lifecycle', color: '#A0A0FF' },
+      { label: '20.5h Continuous Shoot', color: '#A0A0FF' },
+      { label: 'OOH + Digital Launch', color: '#A0A0FF' }
+    ],
+    metricNum: '10', metricNumColor: '#A0A0FF',
+    metricLabel: 'Days — Full Planning to Launch Lifecycle',
+    barWidth: '95', barColor: 'linear-gradient(to right,#3030a0,#A0A0FF)',
+    radials: [
+      { pct: 95, label: 'Speed', val: '10d', color: '#A0A0FF' },
+      { pct: 100, label: 'Shoot', val: '20.5h', color: '#A0A0FF' }
+    ],
+    meta: [
+      { k: 'Client / Brand', v: 'Mong Tinh Kiem Game' },
+      { k: 'Role', v: 'Senior Account Executive' },
+      { k: 'Agency', v: 'KOL Viet' },
+      { k: 'Channel', v: 'Instagram · OOH · Official Channels' }
+    ]
+  },
+  'lifebuoy': {
+    title: 'LIFEBUOY — PHONG CHONG BENH SOI 2024',
+    sub: 'FMCG | Personal Care | TikTok · 2024',
+    badge: { label: 'Lifebuoy', color: '#FF6B35', bg: 'rgba(255,107,53,0.15)' },
+    bg: 'linear-gradient(135deg,#1a0500,#4a0a00,#200500)',
+    challenge: 'Executing a rapid-response measles prevention campaign in parallel with Lifebuoy\'s major "Vi mot Viet Nam khoe manh" project — mobilizing a network of pediatricians and medical experts during a nationwide outbreak to deliver authoritative messaging and massive digital amplification.',
+    resp: [
+      'Mobilized a network of <strong>pediatricians and medical experts</strong> for authoritative content',
+      'Executed rapid-response strategy in real-time parallel with ongoing flagship campaign',
+      'Ensured massive digital amplification across TikTok for urgent public awareness',
+      'Seamlessly aligned with larger "Vi mot Viet Nam khoe manh" campaign architecture',
+      'Positioned Lifebuoy as a <strong>pillar of community health support</strong>'
+    ],
+    kpis: [
+      { label: 'National Public Health Impact', color: '#FF6B35' },
+      { label: 'Medical Expert KOL Network', color: '#FF6B35' },
+      { label: 'Rapid-Response Execution', color: '#FF6B35' }
+    ],
+    metricNum: '✓', metricNumColor: '#FF6B35',
+    metricLabel: 'Seamless Alignment with National Health Campaign',
+    barWidth: '100', barColor: 'linear-gradient(to right,#8a2000,#FF6B35)',
+    radials: [
+      { pct: 100, label: 'Alignment', val: '100%', color: '#FF6B35' },
+      { pct: 100, label: 'Execution', val: '✓', color: '#FF6B35' }
+    ],
+    meta: [
+      { k: 'Client / Brand', v: 'Lifebuoy (Unilever)' },
+      { k: 'Role', v: 'Freelance Influencer Specialist' },
+      { k: 'Agency', v: 'MMusic – Metub' },
+      { k: 'Channel', v: 'TikTok · Medical KOL Network' }
+    ]
+  }
+};
+
+// ============ MODAL LOGIC ============
+function openModal(id) {
+  const d = PROJECTS[id];
+  if (!d) return;
+
+  // Banner
+  document.getElementById('m-bg').style.background = d.bg;
+  document.getElementById('m-overlay').style.background =
+    'linear-gradient(to top,#181818 0%,rgba(24,24,24,0.6) 40%,rgba(24,24,24,0.1) 100%)';
+
+  // Badge
+  const badge = document.getElementById('m-badge');
+  badge.textContent = d.badge.label;
+  badge.style.color = d.badge.color;
+  badge.style.background = d.badge.bg;
+  badge.style.border = `1px solid ${d.badge.color}40`;
+
+  document.getElementById('m-title').textContent = d.title;
+  document.getElementById('m-sub').textContent = d.sub;
+  document.getElementById('m-challenge').textContent = d.challenge;
+
+  // Responsibilities
+  const respEl = document.getElementById('m-resp');
+  respEl.innerHTML = d.resp.map(r => `<li>${r}</li>`).join('');
+
+  // KPIs
+  const kpisEl = document.getElementById('m-kpis');
+  kpisEl.innerHTML = d.kpis.map(k =>
+    `<span class="kpi-pill" style="background:${k.color}18;color:${k.color};border:1px solid ${k.color}40;">${k.label}</span>`
+  ).join('');
+
+  // Metric
+  document.getElementById('m-num').textContent = d.metricNum;
+  document.getElementById('m-num').style.color = d.metricNumColor;
+  document.getElementById('m-num-label').textContent = d.metricLabel;
+  const bar = document.getElementById('m-bar');
+  bar.style.background = d.barColor;
+  bar.style.width = '0';
+  setTimeout(() => { bar.style.width = d.barWidth + '%'; }, 80);
+
+  // Radials
+  const radialContainer = document.getElementById('m-radials');
+  radialContainer.innerHTML = d.radials.map(r => {
+    const circumference = 2 * Math.PI * 22;
+    const offset = circumference * (1 - Math.min(r.pct / 100, 1));
+    return `
+      <div class="modal-radial">
+        <svg viewBox="0 0 52 52">
+          <circle cx="26" cy="26" r="22" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="4"/>
+          <circle cx="26" cy="26" r="22" fill="none" stroke="${r.color}" stroke-width="4"
+            stroke-dasharray="${circumference}" stroke-dashoffset="${circumference}"
+            stroke-linecap="butt" transform="rotate(-90 26 26)"
+            style="transition:stroke-dashoffset 1.2s cubic-bezier(.25,1,.5,1) 0.15s;stroke-dashoffset:${offset};"
+            class="rarc"/>
+          <text x="26" y="30" text-anchor="middle" fill="#fff" font-size="10" font-family="Archivo Black">${r.val}</text>
+        </svg>
+        <div class="modal-radial-label">${r.label}</div>
+      </div>`;
+  }).join('');
+
+  // Meta
+  const metaEl = document.getElementById('m-meta');
+  metaEl.innerHTML = d.meta.map(m =>
+    `<div><strong>${m.k}</strong>${m.v}</div>`
+  ).join('');
+
+  const modal = document.getElementById('modal');
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  // Animate radials
+  setTimeout(() => {
+    modal.querySelectorAll('.rarc').forEach(arc => {
+      const pct = parseFloat(arc.closest('.modal-radial').querySelector('text').textContent) || 0;
+    });
+  }, 100);
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleBackdropClick(e) {
+  if (e.target === document.getElementById('modal')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ============ NAV SCROLL ============
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ============ REVEAL ============
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
